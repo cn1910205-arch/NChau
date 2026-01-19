@@ -14,11 +14,9 @@ from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer 
 
 #Input text
-text = ("My friend is My Quyen who is so humorous and beautiful. Her instagram is my_quynpham8386." 
-        "She loves children, as she wants to become a teacher." 
-        "We usually learn together at the coffee shop.") 
+text = ("My friend is My Quyen who is so humorous and beautiful. Her email is my_quynpham8386@gmail.com. She loves children, as she wants to become a teacher. We usually learn together at the coffee shop.") 
 print("Original Text:\n", text)
-print("-" * 60)
+print("-" * 60) 
 #tokenization
 tokens = word_tokenize(text)
 print("Tokens:\n", tokens)
@@ -58,4 +56,24 @@ def normalize_text(input_text):
     return punctuation_tokens
 #Example usage of normalization function
 normalized_tokens = normalize_text(text)
-print("Normalized Tokens from Function:\n", normalized_tokens)
+print("Normalized Tokens from Function:\n", normalized_tokens) 
+print("-" * 60)
+print("-" * 50)
+print("REGEX EXTRACTION")
+
+# Name
+name_pattern = r"My friend is ([A-Z][a-zA-ZÀ-ỹ\s]+) who"
+name = re.findall(name_pattern, text)
+
+# Age
+age_pattern = r"(\d{1,2}) years old"
+age = re.findall(age_pattern, text)
+
+# Email
+email_pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?=[^\w]|$)" 
+email = re.findall(email_pattern, text) 
+
+print("Name:", name)
+print("Age:", age)
+print("Email:", email)
+
